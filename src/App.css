@@ -1,0 +1,203 @@
+/* General body styling */
+body {
+  margin: 0;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background: linear-gradient(to right, #6366f1, #8b5cf6, #ec4899);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Container for clocks */
+.clock-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: nowrap;
+  width: 90%;
+  max-width: 900px;
+  padding: 1rem;
+  box-sizing: border-box;
+  position: relative;
+}
+
+
+/* Individual clock wrapper */
+.clock-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Main clock */
+.clock {
+  width: 80vw;
+  max-width: 400px;
+  aspect-ratio: 1;
+  border: 8px solid #343a40;
+  border-radius: 50%;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+/* Clock hands */
+.hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: bottom center;
+  background-color: #343a40;
+  border-radius: 4px;
+}
+
+.hour {
+  width: 8px;
+}
+
+.minute {
+  width: 6px;
+}
+
+.second {
+  width: 2px;
+  background-color: red;
+}
+
+/* Clock label */
+.clock-label {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Clock numbers */
+.clock-number {
+  position: absolute;
+  font-weight: bold;
+  font-size: 1rem;
+  transform: translate(-50%, -50%);
+}
+
+/* Main clock wrapper for flex alignment */
+.main-clock-wrapper {
+  position: relative; /* anchor for secondary */
+  display: flex;
+  flex-direction: row; /* side by side on desktop */
+  align-items: center; /* vertical alignment */
+  gap: 2rem; /* space between main and secondary */
+}
+
+/* Secondary clock wrapper */
+.secondary-clock-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Secondary analog clock */
+.secondary-clock-wrapper .clock {
+  width: 180px;
+  height: 180px;
+}
+
+/* Dropdown for selecting timezone */
+.secondary-clock-wrapper select {
+  margin-top: 10px;
+  width: 180px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: #343a40;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.secondary-clock-wrapper select:hover {
+  background-color: #4b4b4b;
+}
+
+.secondary-clock-wrapper select:focus {
+  box-shadow: 0 0 5px #fff;
+}
+
+/* Secondary digital clock */
+.digital-clock.secondary {
+  width: max-content;
+  background: rgba(0,0,0,0.5);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+/* Top-right main digital clock container */
+.digital-clock-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 100;
+
+  background-color: rgba(0, 0, 0, 0.6); /* semi-transparent dark background */
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* soft shadow */
+  display: inline-block;
+  color: #fff; /* text color white for contrast */
+  text-align: center;
+  
+}
+
+/* Weather inside digital clocks */
+.digital-clock .weather {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.digital-clock .weather img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+  .main-clock-wrapper {
+    flex-direction: column; /* stack vertically on mobile */
+    align-items: center;
+  }
+
+  .secondary-clock-wrapper select {
+    width: 70%;
+  }
+
+  .digital-clock.secondary {
+    width: 80%;
+    max-width: 250px;
+    margin-top: 8px;
+  }
+
+  .clock {
+    width: 70vw;
+  }
+
+  .clock-label {
+    font-size: 1rem;
+  }
+}
