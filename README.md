@@ -19,7 +19,7 @@ It shows **main and secondary clocks** with both **digital and analog views**, a
 
 ## Demo
 
-*(Add a screenshot or GIF here to showcase your app)*
+![TimeSphere Demo](public/demo.png)
 
 ---
 
